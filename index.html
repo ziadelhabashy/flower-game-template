@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>I Love You Flower Game – Free Romantic HTML Game Template</title>
+<meta name="description" content="A cute romantic mini game: catch falling flowers that spell I LOVE YOU, then grow a garden that turns into a heart. Free HTML game template to personalize and send to someone you love.">
+<meta name="keywords" content="romantic game, i love you game, love game for girlfriend, flower game, cute html game, valentines game, browser game template, romantic website, gift for girlfriend">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/flower-game-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="I Love You Flower Game – Free Romantic HTML Game Template">
+<meta property="og:description" content="A cute romantic mini game: catch falling flowers that spell I LOVE YOU, then grow a garden that turns into a heart. Free HTML game template to personalize and send to someone you love.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/flower-game-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/flower-game-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="I Love You Flower Game – Free Romantic HTML Game Template">
+<meta name="twitter:description" content="A cute romantic mini game: catch falling flowers that spell I LOVE YOU, then grow a garden that turns into a heart. Free HTML game template to personalize and send to someone you love.">
+<meta name="twitter:image" content="https://ziadelhabashy.github.io/flower-game-template/preview.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "I Love You Flower Game \u2013 Free Romantic HTML Game Template", "description": "A cute romantic mini game: catch falling flowers that spell I LOVE YOU, then grow a garden that turns into a heart. Free HTML game template to personalize and send to someone you love.", "url": "https://ziadelhabashy.github.io/flower-game-template/", "image": "https://ziadelhabashy.github.io/flower-game-template/preview.png", "keywords": "romantic game, i love you game, love game for girlfriend, flower game, cute html game, valentines game, browser game template, romantic website, gift for girlfriend", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ziad El-Habashy", "url": "https://github.com/ziadelhabashy"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--rose:#e8467c;--deep:#5a1236;--blush:#ffe3ec;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#ffc7d9;font-family:Quicksand,system-ui,sans-serif;color:var(--deep);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center}
+.hud{margin-top:max(14px,env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 12px;text-align:center}
+.lvl{font-size:14px;font-weight:700;letter-spacing:.02em;background:rgba(255,255,255,.55);padding:4px 12px;border-radius:99px}
+.letters{display:flex;gap:clamp(4px,1.6vw,10px);font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(30px,8vw,48px);line-height:1}
+.letters span{color:rgba(90,18,54,.16);transition:color .4s,transform .4s,text-shadow .4s}
+.letters span.half{color:rgba(232,70,124,.5)}
+.letters span.on{color:var(--rose);transform:translateY(-3px) scale(1.12);text-shadow:0 2px 12px rgba(255,255,255,.9)}
+.letters .gap{width:clamp(8px,3vw,18px)}
+.hint{font-size:15px;background:rgba(255,255,255,.6);padding:6px 14px;border-radius:99px;transition:opacity .6s}
+.card{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;pointer-events:none;opacity:0;transition:opacity .8s}
+.card.show{opacity:1;pointer-events:auto}
+.card .box{text-align:center;max-width:520px}
+h1{font-family:'Dancing Script',cursive;font-size:clamp(46px,12vw,84px);line-height:1.05;margin:0 0 6px;color:var(--rose);text-shadow:0 3px 18px rgba(255,255,255,.9)}
+.card p{font-size:17px;margin:0 auto 22px;max-width:30em;background:rgba(255,255,255,.55);padding:10px 16px;border-radius:16px}
+button{font:700 18px Quicksand,system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#f2659a,#d63a6f);border:0;border-radius:99px;padding:14px 30px;min-height:48px;cursor:pointer;box-shadow:0 8px 22px rgba(214,58,111,.4),inset 0 -3px 0 rgba(0,0,0,.12);transition:transform .15s}
+button:hover{transform:translateY(-2px)}button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.big{font-family:'Dancing Script',cursive;font-weight:700;color:var(--rose);text-align:center;line-height:1;text-shadow:0 3px 16px rgba(255,255,255,.95)}
+#final{position:fixed;left:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:opacity 1.4s,transform 1.4s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+#final.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#final .a{font-size:clamp(30px,8vw,52px)}#final .b{font-size:clamp(40px,11vw,72px);margin-top:4px}
+#again{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity 1s}
+#again.show{opacity:1;pointer-events:auto}
+#mute{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:44px;height:44px;padding:0;border-radius:50%;font-size:20px;background:rgba(255,255,255,.6);color:var(--deep);box-shadow:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="ui">
+  <div class="hud" id="hud" hidden>
+    <div class="lvl" id="lvl">Level 1 · Flower catch</div>
+    <div class="letters" id="letters"></div>
+    <div class="hint" id="hint">Move the basket to catch the flowers</div>
+  </div>
+</div>
+
+<div class="card show" id="start"><div class="box">
+  <h1>For <span data-k="to">Their name</span></h1>
+  <p>A little garden made just for you. Catch the falling flowers, then plant a garden of your own. 🌸</p>
+  <button id="play">Start</button>
+</div></div>
+
+<div class="card" id="win1"><div class="box">
+  <h1><span data-k="word2">I love you</span>, <span data-k="to">Their name</span> ❤️</h1>
+  <p>Every flower you caught is one more reason. Now let's grow something together.</p>
+  <button id="next">Grow our garden</button>
+</div></div>
+
+<div id="final"><div class="big a" data-k="word2">I love you</div><div class="big b"><span data-k="to">Their name</span> ❤️</div></div>
+<button id="again">Play again</button>
+<button id="mute" aria-label="Sound on or off">♪</button>
+
+<script>
+/* ===== EDIT ME ======================================================
+   Change these to personalise the game. You can also set them in the
+   link without editing anything, for example:
+   index.html?to=Sara&word=I%20MISS%20YOU
+   ==================================================================== */
+const CONFIG = {
+  to:   "Their name",   // name shown on the start, level and ending screens
+  word: "I LOVE YOU"    // letters the flowers spell in level 1 (keep it short, about 12 letters max)
+};
+/* ================================================================== */
+{
+  const q=new URLSearchParams(location.search);
+  for(const k in CONFIG) if(q.has(k)) CONFIG[k]=q.get(k);
+  CONFIG.word=CONFIG.word.toUpperCase().replace(/[<>&"]/g,'').trim()||'I LOVE YOU';
+  const w=CONFIG.word.toLowerCase();CONFIG.word2=w[0].toUpperCase()+w.slice(1).replace(/\bi\b/g,'I');
+  document.querySelectorAll('[data-k]').forEach(el=>el.textContent=CONFIG[el.dataset.k]);
+  if(!/^\s*(her|his|their|your)\s+name\s*$/i.test(CONFIG.to)) document.title='Flowers for '+CONFIG.to;
+}
+</script>
+<script>
+{
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);if(state==='heart'||state==='done')placeFinal()}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const PAL=[['#ff6f9f','#ffb3cb'],['#ff9ec0','#ffe0ea'],['#e8467c','#ff8fb1'],['#ffffff','#ffe3ec'],['#c86dd7','#efc2f5'],['#ff8a5c','#ffc2a6'],['#ff5d73','#ffb1bb']];
+
+/* ---------- sound ---------- */
+let ac=null,muted=false;
+function tone(f,d=.25,v=.08,type='sine'){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(v,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d+.05)}catch(e){}}
+const SCALE=[523,587,659,784,880,1047,1175,1319];
+function chord(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,1.2,.06),i*120))}
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'×':'♪'};
+
+/* ---------- drawing ---------- */
+function flower(x,y,r,pal,n,rot,open=1){
+  if(r<=0)return;ctx.save();ctx.translate(x,y);ctx.rotate(rot);
+  const pr=r*open;
+  for(let i=0;i<n;i++){ctx.save();ctx.rotate(i*Math.PI*2/n);
+    const g=ctx.createRadialGradient(0,-pr*.55,pr*.05,0,-pr*.55,pr*.7);g.addColorStop(0,pal[1]);g.addColorStop(1,pal[0]);
+    ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,-pr*.55,pr*.36,pr*.6,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+  ctx.fillStyle='#ffcf4d';ctx.beginPath();ctx.arc(0,0,r*.28,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#f5a524';for(let i=0;i<6;i++){const a=i*1.05;ctx.beginPath();ctx.arc(Math.cos(a)*r*.13,Math.sin(a)*r*.13,r*.045,0,Math.PI*2);ctx.fill()}
+  ctx.restore()}
+function heartPath(x,y,s){ctx.beginPath();ctx.moveTo(x,y+s*.3);ctx.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);ctx.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);ctx.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);ctx.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);ctx.closePath()}
+
+/* ambient petals */
+const petals=[];for(let i=0;i<34;i++)petals.push(newPetal(true));
+function newPetal(any){return{x:rnd(0,innerWidth),y:any?rnd(0,innerHeight):-20,s:rnd(5,11),vy:rnd(18,40),ph:rnd(0,6),r:rnd(0,6),vr:rnd(-1.5,1.5),c:Math.random()<.5?'#ffffffcc':'#ff8fb1cc'}}
+function drawPetals(dt,t){for(const p of petals){if(!reduce){p.y+=p.vy*dt;p.x+=Math.sin(t*1.2+p.ph)*20*dt;p.r+=p.vr*dt}
+  if(p.y>H+20)Object.assign(p,newPetal(false));
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.beginPath();ctx.ellipse(0,0,p.s*.55,p.s,0,0,Math.PI*2);ctx.fill();ctx.restore()}}
+
+/* burst particles */
+let parts=[];
+function burst(x,y,n,pal){for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),v=rnd(60,260);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,life:rnd(.7,1.4),t:0,s:rnd(3,8),c:pal?pal[i%2]:PAL[i%PAL.length][0],h:Math.random()<.35})}}
+function drawParts(dt){parts=parts.filter(p=>(p.t+=dt)<p.life);for(const p of parts){p.vy+=240*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;ctx.globalAlpha=1-p.t/p.life;ctx.fillStyle=p.c;
+  if(p.h){heartPath(p.x,p.y,p.s*2);ctx.fill()}else{ctx.beginPath();ctx.ellipse(p.x,p.y,p.s*.5,p.s,p.t*4,0,Math.PI*2);ctx.fill()}}ctx.globalAlpha=1}
+
+function sky(){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ffe6ef');g.addColorStop(.55,'#ffc4d8');g.addColorStop(1,'#ff9fbf');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,255,255,.35)';for(const [cx,cy,cr] of [[.15,.18,60],[.8,.12,80],[.55,.3,50]]){ctx.beginPath();ctx.arc(W*cx,H*cy,cr,0,7);ctx.arc(W*cx+cr*.9,H*cy+10,cr*.7,0,7);ctx.arc(W*cx-cr*.9,H*cy+14,cr*.6,0,7);ctx.fill()}}
+function hills(top){ctx.fillStyle='#9fd8a0';ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,top+20);ctx.quadraticCurveTo(W*.25,top-25,W*.5,top+8);ctx.quadraticCurveTo(W*.78,top+38,W,top);ctx.lineTo(W,H);ctx.fill();
+  const g=ctx.createLinearGradient(0,top,0,H);g.addColorStop(0,'#7cc488');g.addColorStop(1,'#5aa66d');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,top+45);ctx.quadraticCurveTo(W*.35,top+10,W*.65,top+40);ctx.quadraticCurveTo(W*.85,top+55,W,top+30);ctx.lineTo(W,H);ctx.fill()}
+
+/* ---------- state ---------- */
+let state='start';
+const WORD=CONFIG.word,SLOTS=[...WORD].filter(c=>c!==' ').length,PER=2,NEED=SLOTS*PER;
+function buildLetters(){$('letters').innerHTML=[...WORD].map(c=>c===' '?'<span class="gap"></span>':'<span data-l>'+c+'</span>').join('')}
+function updLetters(){const ls=[...document.querySelectorAll('[data-l]')];ls.forEach((s,i)=>{const f=caught-i*PER;s.className=f>=PER?'on':f>0?'half':''})}
+
+/* level 1 */
+let basket={x:0,tx:0,w:120},falling=[],caught=0,spawnT=0,keys={};
+function startL1(){state='l1';caught=0;falling=[];parts=[];basket.x=basket.tx=W/2;buildLetters();updLetters();
+  $('hud').hidden=false;$('lvl').textContent='Level 1 · Flower catch';$('hint').textContent='Move the basket to catch the flowers';$('hint').style.opacity=1}
+function drawBasket(){const w=basket.w,h=w*.48,x=basket.x,y=H-Math.max(28,H*.05)-h;
+  ctx.save();ctx.translate(x,y);
+  ctx.strokeStyle='#b86a3c';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(0,4,w*.42,h*.9,0,Math.PI,0);ctx.stroke();
+  const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#e0a06b');g.addColorStop(1,'#b8703f');ctx.fillStyle=g;
+  ctx.beginPath();ctx.moveTo(-w/2,0);ctx.lineTo(w/2,0);ctx.lineTo(w*.38,h);ctx.quadraticCurveTo(0,h*1.12,-w*.38,h);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(120,60,25,.35)';ctx.lineWidth=2;for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(-w/2+i*2,h*i/4);ctx.lineTo(w/2-i*2,h*i/4);ctx.stroke()}
+  ctx.fillStyle='#e8467c';ctx.fillRect(-w/2,h*.28,w,h*.16);heartPath(0,h*.12,h*.5);ctx.fillStyle='#ff6f9f';ctx.fill();
+  ctx.fillStyle='#d48a54';ctx.beginPath();ctx.ellipse(0,0,w/2,6,0,0,Math.PI*2);ctx.fill();
+  const shown=Math.min(9,Math.floor(caught/2));for(let i=0;i<shown;i++){flower(-w*.36+i*(w*.72/8),-4-(i%2)*6,10,PAL[i%PAL.length],5,i)}
+  ctx.restore();return{top:y,left:x-w/2,right:x+w/2}}
+function l1(dt,t){basket.w=Math.min(150,Math.max(100,W*.26));
+  if(keys.ArrowLeft)basket.tx-=520*dt;if(keys.ArrowRight)basket.tx+=520*dt;
+  basket.tx=Math.max(basket.w/2,Math.min(W-basket.w/2,basket.tx));basket.x+=(basket.tx-basket.x)*Math.min(1,dt*16);
+  hills(H*.82);
+  spawnT-=dt;if(spawnT<=0&&caught<NEED){spawnT=rnd(.55,1.0);falling.push({x:rnd(30,W-30),y:-30,r:rnd(16,24),vy:rnd(110,170)*Math.max(.8,H/800),ph:rnd(0,6),pal:PAL[Math.floor(rnd(0,PAL.length))],n:Math.random()<.5?5:6,rot:rnd(0,6)})}
+  const b=drawBasket();
+  falling=falling.filter(f=>{f.y+=f.vy*dt;f.x+=Math.sin(t*2+f.ph)*30*dt;f.rot+=dt*.8;
+    if(f.y>b.top-6&&f.y<b.top+24&&f.x>b.left-f.r*.4&&f.x<b.right+f.r*.4){caught++;burst(f.x,b.top,14,f.pal);tone(SCALE[Math.min(7,Math.floor((caught-1)/2))],.35,.07);updLetters();
+      if(caught===1)$('hint').style.opacity=0;if(caught>=NEED)setTimeout(winL1,400);return false}
+    if(f.y>H+40)return false;flower(f.x,f.y,f.r,f.pal,f.n,f.rot);return true})}
+function winL1(){if(state!=='l1')return;state='win1';falling=[];for(let i=0;i<6;i++)setTimeout(()=>burst(rnd(W*.2,W*.8),rnd(H*.2,H*.6),40),i*180);chord();$('hud').hidden=true;$('win1').classList.add('show')}
+function setX(e){basket.tx=e.clientX}
+
+/* level 2 */
+const GOAL=20;let plants=[],heartPts=[],heartT=0;
+function startL2(){state='l2';plants=[];parts=[];$('win1').classList.remove('show');$('hud').hidden=false;$('letters').innerHTML='';
+  $('lvl').textContent='Level 2 · Grow the garden · 0 / '+GOAL;$('hint').textContent='Tap the grass to plant a seed';$('hint').style.opacity=1}
+function groundTop(){return H*.45}
+function plant(x,y){if(plants.length>=GOAL)return;const gt=groundTop();y=Math.max(gt+30,Math.min(H-20,y));
+  plants.push({x,y,h:rnd(40,75)*Math.min(1.2,H/700),t:0,pal:PAL[Math.floor(rnd(0,PAL.length))],n:Math.random()<.5?5:6,r:rnd(15,21),rot:rnd(0,6),sway:rnd(0,6)});
+  tone(SCALE[plants.length%8]/2,.3,.06,'triangle');burst(x,y,6,['#8b5a3c','#6b4a2e']);
+  $('lvl').textContent='Level 2 · Grow the garden · '+plants.length+' / '+GOAL;if(plants.length===1)$('hint').style.opacity=0;
+  if(plants.length===GOAL){$('hint').textContent='Watch what your garden becomes…';$('hint').style.opacity=1;setTimeout(toHeart,2200)}}
+const ease=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
+function headPos(p){const s=Math.min(1,p.t/.8);return{x:p.x+Math.sin(p.sway+performance.now()/900)*3*s,y:p.y-p.h*s}}
+function drawPlant(p,dt,fade=1){p.t+=dt;const s=Math.min(1,p.t/.8),o=Math.max(0,Math.min(1,(p.t-.7)/.6));const hp=headPos(p);
+  ctx.globalAlpha=fade;
+  ctx.fillStyle='#6b4a2e';ctx.beginPath();ctx.ellipse(p.x,p.y+2,10,4,0,0,Math.PI*2);ctx.fill();
+  if(s>0){ctx.strokeStyle='#3f9a52';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo(p.x+8,p.y-p.h*s*.5,hp.x,hp.y);ctx.stroke();
+    if(s>.5){ctx.fillStyle='#57b46a';ctx.beginPath();ctx.ellipse(p.x+7,p.y-p.h*.35,9*s,4*s,-.6,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(p.x-6,p.y-p.h*.55,8*s,3.5*s,.6,0,Math.PI*2);ctx.fill()}}
+  ctx.globalAlpha=1;
+  if(o>0&&!p.moving)flower(hp.x,hp.y,p.r*(.4+.6*o),p.pal,p.n,p.rot,o);else if(o<=0){ctx.fillStyle='#4f9e5f';ctx.beginPath();ctx.arc(hp.x,hp.y,4+3*s,0,Math.PI*2);ctx.fill()}}
+let HC={x:0,y:0,s:1};
+function heartGeom(){const s=Math.min(W*.9,H*.78)/34;HC={x:W/2,y:H*.5,s};return s}
+function heartPoint(i,N){const tt=i/N*Math.PI*2,x=16*Math.sin(tt)**3,y=13*Math.cos(tt)-5*Math.cos(2*tt)-2*Math.cos(3*tt)-Math.cos(4*tt);return{x:HC.x+x*HC.s,y:HC.y-(y+2.5)*HC.s}}
+function toHeart(){if(state!=='l2')return;state='heart';heartT=0;$('hud').hidden=true;heartGeom();
+  const N=38;const pts=[];for(let i=0;i<N;i++)pts.push(heartPoint(i,N));
+  const order=[...plants].sort((a,b)=>a.x-b.x);
+  const used=new Set(),slots=[];for(let k=0;k<GOAL;k++)slots.push(Math.round(k*N/GOAL)%N);
+  slots.sort((a,b)=>pts[a].x-pts[b].x);
+  order.forEach((pl,k)=>{const slot={i:slots[k]};used.add(slot.i);const h=headPos(pl);pl.fx=h.x;pl.fy=h.y;pl.ti=slot.i;pl.moving=true;pl.delay=k*.05});
+  heartPts=pts.map((p,i)=>({i,used:used.has(i),pal:PAL[i%PAL.length],n:i%2?5:6,rot:i}));chord()}
+function placeFinal(){heartGeom();$('final').style.top=(HC.y-HC.s*1.2)+'px'}
+function heart(dt){heartT+=dt;const N=heartPts.length,fade=Math.max(0,1-heartT/1.2);
+  hills(H*.82);
+  for(const p of plants){if(fade>0)drawPlant(p,dt,fade);const k=ease(Math.max(0,Math.min(1,(heartT-p.delay)/2.4)));const tp=heartPoint(p.ti,N);
+    const x=p.fx+(tp.x-p.fx)*k,y=p.fy+(tp.y-p.fy)*k-Math.sin(k*Math.PI)*60;flower(x,y,p.r*(1+.15*k),p.pal,p.n,p.rot+k*3)}
+  heartPts.forEach((h,j)=>{if(h.used)return;const st=2.6+j*.03,o=Math.max(0,Math.min(1,(heartT-st)/.5));if(o<=0)return;if(!h.popped){h.popped=1;const q=heartPoint(h.i,N);burst(q.x,q.y,6)}
+    const q=heartPoint(h.i,N);flower(q.x,q.y,18*o,h.pal,h.n,h.rot,o)});
+  if(heartT>3.2&&state==='heart'){state='done';placeFinal();$('final').classList.add('show');setTimeout(()=>$('again').classList.add('show'),1800);for(let i=0;i<8;i++)setTimeout(()=>burst(rnd(0,W),rnd(0,H*.5),30),i*200)}}
+function done(dt){heartT+=dt;hills(H*.82);const N=heartPts.length,pulse=1+Math.sin(heartT*2.4)*.05;
+  ctx.save();ctx.globalAlpha=.25+Math.sin(heartT*2.4)*.08;ctx.fillStyle='#fff';ctx.beginPath();
+  for(let i=0;i<=60;i++){const q=heartPoint(i/60*N,N);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)}ctx.fill();ctx.restore();
+  for(let i=0;i<N;i++){const q=heartPoint(i,N);const h=heartPts[i];const pl=plants.find(p=>p.ti===i);
+    flower(q.x,q.y,(pl?pl.r*1.15:18)*pulse,pl?pl.pal:h.pal,pl?pl.n:h.n,(pl?pl.rot+3:h.rot)+heartT*.2)}
+  if(Math.random()<dt*1.5)burst(rnd(0,W),H+10,8)}
+
+/* ---------- input ---------- */
+let down=false;
+cv.addEventListener('pointerdown',e=>{down=true;if(state==='l1')setX(e);else if(state==='l2')plant(e.clientX,e.clientY)});
+cv.addEventListener('pointermove',e=>{if(state==='l1'&&(down||e.pointerType==='mouse'))setX(e)});
+addEventListener('pointerup',()=>down=false);
+addEventListener('keydown',e=>{keys[e.key]=true});addEventListener('keyup',e=>{keys[e.key]=false});
+$('play').onclick=()=>{$('start').classList.remove('show');tone(784,.3,.06);startL1()};
+$('next').onclick=startL2;
+$('again').onclick=()=>{$('final').classList.remove('show');$('again').classList.remove('show');startL1()};
+addEventListener('resize',resize);resize();
+
+/* ---------- loop ---------- */
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+  sky();
+  if(state==='l1')l1(dt,t);
+  else if(state==='l2'){hills(groundTop());for(const p of plants)drawPlant(p,dt)}
+  else if(state==='heart')heart(dt);
+  else if(state==='done')done(dt);
+  else{hills(H*.82);for(let i=0;i<7;i++)flower(W*(i+.5)/7,H*.86+Math.sin(t+i)*4,16,PAL[i],5+i%2,t*.3+i)}
+  drawParts(dt);drawPetals(dt,t);
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
